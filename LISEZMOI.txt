@@ -1,0 +1,72 @@
+﻿COMPAGNON USB - Optimiseur Windows 10/11
+=========================================
+
+INSTALLATION SUR LA CLÉ
+  Copiez tout le contenu de ce dossier à la racine d'une clé USB
+  (n'importe quel format : FAT32, exFAT ou NTFS). Aucune installation sur le PC.
+
+BIP, LE ROBOT
+  Double-cliquez sur "Bip.bat" : un petit robot animé apparaît. On peut lui parler
+  (lenteur, espace disque, pilotes, jeux, blagues…) et il lance les optimisations
+  avec des boutons, puis annonce le bilan quand c'est fini.
+
+  Rien à installer : la clé s'affiche avec l'icône de Bip dans l'Explorateur,
+  on l'ouvre et on double-clique sur "Bip.bat".
+
+  (Facultatif) Pour qu'il apparaisse TOUT SEUL quand on branche la clé :
+    lancez une fois "Installer-Bip-Automatique.bat" sur le PC (sans droits admin).
+    Windows interdit aux clés USB de lancer un programme toutes seules, donc un
+    petit détecteur est installé sur le PC (dossier %LOCALAPPDATA%\CompagnonUSB +
+    raccourci dans Démarrage). Il reconnaît la clé grâce à son nom : COMPAGNON.
+    Pour le retirer : relancez le même .bat et choisissez D.
+
+UTILISATION (sans le robot)
+  1. Branchez la clé sur le PC à optimiser (Windows démarré normalement).
+  2. Double-cliquez sur "Lancer-Optimisation.bat" et acceptez la demande administrateur.
+  3. Choisissez un profil, ou attendez 15 s : le profil Standard démarre tout seul.
+  4. Redémarrez le PC à la fin.
+
+  Astuce : lancez-le depuis la session de la personne qui utilise le PC
+  (les réglages "pubs / confidentialité" s'appliquent à l'utilisateur connecté).
+
+CE QUE ÇA FAIT
+  Toujours        point de restauration, fichiers temporaires, cache Windows Update,
+                  cache miniatures et DNS, nettoyage DISM, TRIM (SSD) ou défrag (HDD)
+  Standard        + télémétrie au minimum, publicités/suggestions/Bing du menu Démarrer
+                  désactivés, menus plus réactifs, pas de délai au démarrage,
+                  Game DVR coupé, plan "Performances élevées" (PC fixe uniquement),
+                  liste des programmes au démarrage
+  Complet         + PILOTES (voir ci-dessous)
+                  + réparation DISM /RestoreHealth et SFC /scannow (10-30 min)
+  Pilotes [5]     uniquement les pilotes, sans le reste
+
+PILOTES
+  1. Tous les pilotes installés sont d'abord copiés sur la clé
+     (Sauvegardes\NOMDUPC_date\Pilotes_origine, quelques centaines de Mo).
+     Utile aussi après une réinstallation de Windows : Annuler-Optimisation.bat
+     propose de les remettre.
+  2. Les pilotes manquants ou plus récents pour ce PC sont recherchés sur
+     Windows Update, puis téléchargés et installés automatiquement.
+     Ce sont des pilotes signés et validés par Microsoft pour votre matériel.
+  Connexion Internet nécessaire. Redémarrage nécessaire après installation.
+  Note : pour une carte graphique de jeu, la toute dernière version vient du site
+  NVIDIA / AMD / Intel ; Windows Update propose une version un peu plus ancienne
+  mais stable.
+
+  Rien n'est désinstallé, aucun service essentiel n'est coupé, Windows Defender
+  et Windows Update restent actifs.
+
+SÉCURITÉ / ANNULATION
+  - Chaque passage crée un point de restauration "Avant Compagnon USB".
+  - Les clés de registre modifiées sont sauvegardées sur la clé dans
+    Sauvegardes\NOMDUPC_date\ avec un journal.txt de tout ce qui a été fait.
+  - "Annuler-Optimisation.bat" remet le registre, le service de télémétrie et le
+    plan d'alimentation dans leur état d'origine.
+  - En dernier recours : rstrui.exe > point "Avant Compagnon USB".
+
+POURQUOI PAS UNE CLÉ QUI DÉMARRE TOUTE SEULE ?
+  Windows bloque l'exécution automatique depuis une clé USB depuis Windows 7
+  (protection anti-virus), donc il faut un double-clic.
+  Démarrer le PC sur la clé (WinPE) ne permettrait pas de faire ces réglages :
+  le nettoyage DISM, le TRIM, les services, le point de restauration et les réglages
+  utilisateur ne fonctionnent que dans le Windows en marche.
